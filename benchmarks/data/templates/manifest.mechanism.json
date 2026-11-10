@@ -1,0 +1,131 @@
+{
+  "schema": "drainsinkhorn_four_backend_manifest_v1",
+  "warmup": 3,
+  "repeat": 10,
+  "gpu_counts": [
+    1
+  ],
+  "tasks": [
+    {
+      "id": "domdec_tile08",
+      "module": "benchmarks.workloads.domain_decomposition_tiles",
+      "config": {
+        "artifact": "../data/domain_decomposition/domain_decomposition_tile_08.npz",
+        "multi_gpu_mode": "fixed_work_shard",
+        "epsilon": 0.01,
+        "stopping": "adaptive",
+        "tolerance": 0.0001,
+        "quality_tolerance": 0.002,
+        "max_iterations": 500,
+        "check_every": 5
+      }
+    },
+    {
+      "id": "mot17_bucket064",
+      "module": "benchmarks.workloads.mot17_association",
+      "config": {
+        "artifact": "../data/mot17/mot17_association_bucket_064.npz",
+        "multi_gpu_mode": "fixed_work_shard",
+        "epsilon": 0.05,
+        "stopping": "adaptive",
+        "tolerance": 0.0001,
+        "quality_tolerance": 0.002,
+        "max_iterations": 500,
+        "check_every": 5
+      }
+    },
+    {
+      "id": "mot17_bucket016",
+      "module": "benchmarks.workloads.mot17_association",
+      "config": {
+        "artifact": "../data/mot17/mot17_association_bucket_016.npz",
+        "multi_gpu_mode": "fixed_work_shard",
+        "epsilon": 0.05,
+        "stopping": "adaptive",
+        "tolerance": 0.0001,
+        "quality_tolerance": 0.002,
+        "max_iterations": 500,
+        "check_every": 5
+      }
+    },
+    {
+      "id": "mot17_bucket032",
+      "module": "benchmarks.workloads.mot17_association",
+      "config": {
+        "artifact": "../data/mot17/mot17_association_bucket_032.npz",
+        "multi_gpu_mode": "fixed_work_shard",
+        "epsilon": 0.05,
+        "stopping": "adaptive",
+        "tolerance": 0.0001,
+        "quality_tolerance": 0.002,
+        "max_iterations": 500,
+        "check_every": 5
+      }
+    },
+    {
+      "id": "domdec_tile04",
+      "module": "benchmarks.workloads.domain_decomposition_tiles",
+      "config": {
+        "artifact": "../data/domain_decomposition/domain_decomposition_tile_04.npz",
+        "multi_gpu_mode": "fixed_work_shard",
+        "epsilon": 0.01,
+        "stopping": "adaptive",
+        "tolerance": 0.0001,
+        "quality_tolerance": 0.002,
+        "max_iterations": 2000,
+        "check_every": 5
+      }
+    }
+  ],
+  "backends": [
+    {
+      "id": "resident_active",
+      "module": "benchmarks.backends.drainsinkhorn",
+      "source_root": "@SOLVER@",
+      "config": {
+        "diagnostics": false,
+        "route": "resident",
+        "resident_mode": "active"
+      }
+    },
+    {
+      "id": "resident_static_checked",
+      "module": "benchmarks.backends.drainsinkhorn",
+      "source_root": "@SOLVER@",
+      "config": {
+        "diagnostics": false,
+        "route": "resident",
+        "resident_mode": "static_checked",
+        "static_steps": "oracle"
+      }
+    },
+    {
+      "id": "resident_static_fixed",
+      "module": "benchmarks.backends.drainsinkhorn",
+      "source_root": "@SOLVER@",
+      "config": {
+        "diagnostics": false,
+        "route": "resident",
+        "resident_mode": "static_fixed",
+        "static_steps": "oracle"
+      }
+    },
+    {
+      "id": "geometry_active",
+      "module": "benchmarks.backends.drainsinkhorn",
+      "source_root": "@SOLVER@",
+      "config": {
+        "diagnostics": false,
+        "route": "geometry"
+      }
+    },
+    {
+      "id": "pot_native",
+      "module": "benchmarks.backends.pot_native",
+      "config": {
+        "method": "log_sinkhorn"
+      }
+    }
+  ],
+  "inner_repeat": 20
+}

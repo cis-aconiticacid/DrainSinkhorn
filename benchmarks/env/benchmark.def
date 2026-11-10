@@ -1,0 +1,21 @@
+Bootstrap: docker
+From: pytorch/pytorch:2.5.1-cuda12.4-cudnn9-devel
+
+# Environment of every inference run and of the solver: a venv over the system PyTorch 2.5.1+cu124 with the
+# pins below. Triton 3.7.1 sits in its own directory; put it first on PYTHONPATH for the runs that use it
+# (see benchmarks/README.md).
+
+%post
+    set -eu
+    export PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    command -v git || { apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*; }
+    python -m venv --system-site-packages /opt/bench/venv
+    P=/opt/bench/venv/bin/python
+    $P -m pip install "ray==2.56.0" "POT==0.9.6.post1" "pytest==9.1.1"
+    $P -m pip install --no-deps \
+        "flash-sinkhorn @ https://github.com/ot-triton-lab/flash-sinkhorn/archive/cdd5b68b757f71147cbb8aad3450b0fbe11758a2.tar.gz"
+    $P -m pip install "ott-jax==0.6.0" "jax[cuda12]==0.10.0" "jaxlib==0.10.0" "pykeops==2.3" "nvidia-ml-py==13.580.82"
+    $P -m pip install --no-deps "geomloss==0.3.1"
+    $P -m pip install "h5py>=3.10" "numpy>=1.24"
+    $P -m pip install --no-deps --target /opt/bench/triton-3.7.1 "triton==3.7.1"
+    $P -m pip freeze >/opt/bench/pip_freeze_venv.txt

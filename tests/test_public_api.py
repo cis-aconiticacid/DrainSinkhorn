@@ -8,9 +8,11 @@ from drainsinkhorn.flash_packed import (
 )
 
 
-def test_short_public_names_point_to_formal_backend() -> None:
-    assert drainsinkhorn.DrainSinkhorn is drainsinkhorn.FlashSinkhornPackedBackend
-    assert drainsinkhorn.DrainSinkhornConfig is drainsinkhorn.FlashPackedConfig
+def test_short_public_names_use_unified_core() -> None:
+    result = drainsinkhorn.DrainSinkhorn()(torch.zeros(3, 4))
+    torch.testing.assert_close(result.materialize_plan(), torch.full((3, 4), 1/12))
+    assert isinstance(result, drainsinkhorn.DrainSinkhornResult)
+    assert result.active_width_trace == ()
     assert drainsinkhorn.__version__ == "0.1.0"
 
 

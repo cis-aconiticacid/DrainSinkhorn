@@ -1,0 +1,35 @@
+{
+ "schema": "drainsinkhorn_four_backend_manifest_v1",
+ "warmup": 3,
+ "repeat": 5,
+ "gpu_counts": [
+  1
+ ],
+ "inner_repeat": 10,
+ "tasks": [
+  {
+   "id": "mot17_bucket016",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/mot17/mot17_association_bucket_016.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 10
+   }
+  }
+ ],
+ "backends": [
+  {
+   "id": "drainsinkhorn_after",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "diagnostics": false
+   }
+  }
+ ]
+}

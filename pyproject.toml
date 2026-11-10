@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "drain-sinkhorn"
 version = "0.1.0"
-description = "Safe physical elimination for candidate-batched entropic optimal transport"
+description = "Instance-resident batched entropic optimal transport on GPUs (Triton kernels)"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
@@ -33,14 +33,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["build", "pytest>=8", "ruff>=0.6"]
-packer19 = [
-  "anndata>=0.10",
-  "numpy>=1.24",
-  "scikit-learn>=1.3",
-  "scipy>=1.10",
-]
-repro = ["numpy>=1.24"]
+conditional-graph = ["cuda-bindings>=12.6,<13", "torch>=2.9"]
+dev = ["build", "numpy>=1.24", "pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -64,5 +58,3 @@ select = ["E", "F", "I", "UP"]
 "src/drainsinkhorn/_flash_packed_triton.py" = ["I001"]
 "src/drainsinkhorn/flash.py" = ["I001"]
 "src/drainsinkhorn/flash_packed.py" = ["I001"]
-"benchmarks/packer19/analyze.py" = ["E501", "I001", "UP035"]
-"benchmarks/packer19/prepare.py" = ["E501", "I001", "UP012"]

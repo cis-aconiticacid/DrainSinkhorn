@@ -1,0 +1,377 @@
+{
+ "schema": "drainsinkhorn_four_backend_manifest_v1",
+ "warmup": 3,
+ "repeat": 10,
+ "gpu_counts": [
+  1
+ ],
+ "tasks": [
+  {
+   "id": "mot17_bucket016__homogeneous__00",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__00.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__01",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__01.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__02",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__02.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__03",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__03.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__04",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__04.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__05",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__05.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__06",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__06.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__homogeneous__07",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__homogeneous__07.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__00",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__00.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__01",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__01.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__02",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__02.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__03",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__03.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__04",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__04.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__05",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__05.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__06",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__06.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__heterogeneous__07",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__heterogeneous__07.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__00",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__00.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__01",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__01.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__02",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__02.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__03",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__03.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__04",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__04.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__05",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__05.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__06",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__06.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  },
+  {
+   "id": "mot17_bucket016__random__07",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/a3_mot17_bucket016/mot17_bucket016__random__07.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  }
+ ],
+ "backends": [
+  {
+   "id": "resident_active",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "diagnostics": false,
+    "route": "resident",
+    "resident_mode": "active"
+   }
+  },
+  {
+   "id": "resident_static_checked",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "diagnostics": false,
+    "route": "resident",
+    "resident_mode": "static_checked",
+    "static_steps": "oracle"
+   }
+  },
+  {
+   "id": "pot_native",
+   "module": "benchmarks.backends.pot_native",
+   "config": {
+    "method": "log_sinkhorn"
+   }
+  }
+ ],
+ "inner_repeat": 20
+}

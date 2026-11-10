@@ -1,193 +1,40 @@
-# DrainSinkhorn
+# DrainSinkhorn (anonymous supplementary code)
 
-**Safe elimination for batched optimal transport.**
-
-FlashSinkhorn makes one Sinkhorn update fast. DrainSinkhorn removes a second
-source of waste: continuing to update batch lanes that have already converged.
-It packs independent or related EOT problems along a candidate axis, screens
-them with the updated-marginal identity, verifies every release with the
-upstream two-sided residual contract, and physically compacts all remaining OT
-state. The next kernel is narrower because finished lanes are gone.
-
-```text
-packed Sinkhorn cycle
-        |
-        v
-batched one-sided screen
-        |
-        v
-upstream two-sided verifier
-        |
-        v
-verified lanes drain out  --->  narrower next kernel
-```
-
-## Features
-
-- Candidate-axis fused Sinkhorn updates on top of FlashSinkhorn 0.3.3.
-- A Sinkhorn-specific one-sided screen after the second scaling update.
-- The upstream matrix-free two-sided verifier remains the release authority.
-- Three matched execution modes: fixed width, logical masking, and physical
-  compaction.
-- Candidate-specific sources, targets, marginals, potentials, and scratch
-  buffers compact together.
-- Complete-device parallelism: different windows can run on independent GPUs
-  without sharding one OT problem or adding a collective to every iteration.
-- Machine-readable formal results and a fail-closed two-host analyzer.
+Solver source and benchmark for the submission "DrainSinkhorn: Instance-Resident Batched
+Entropic Optimal Transport on GPUs". The solver is the final commit used for the paper's
+training-layer tables. All kernels are written in Triton.
 
 ## Install
 
-DrainSinkhorn requires an NVIDIA CUDA environment with PyTorch 2.5+, Triton
-3.1+, and FlashSinkhorn 0.3.3.post1.
+Requires an NVIDIA GPU with CUDA, PyTorch >= 2.5, and Triton >= 3.1 (the paper uses
+Triton 3.7.1 on an A100). The optional `FlashSinkhornPackedBackend` also needs
+`flash-sinkhorn==0.3.3.post1`.
 
 ```bash
-git clone https://github.com/cis-aconiticacid/DrainSinkhorn.git
-cd DrainSinkhorn
+pip install dist/drain_sinkhorn-0.1.0-py3-none-any.whl   # prebuilt wheel
+# or, from source:
 pip install -e .
 ```
 
-For development:
+## Where the paper's paths live
 
-```bash
-pip install -e ".[dev]"
-pytest -m "not cuda"
-pytest -m cuda                 # on a supported GPU host
-```
+| Paper section | File |
+|---|---|
+| 3.1 Resident solves with release | `src/drainsinkhorn/_resident_triton.py` |
+| 3.1 Low-dimensional resident path and tiling search | `src/drainsinkhorn/_geometry_triton.py`, `_geometry_execution.py` |
+| 3.2 Separable grids | `src/drainsinkhorn/_separable_triton.py` |
+| 3.3 Packed fixed-iteration forward and backward | `src/drainsinkhorn/_resident_triton.py` |
+| 3.4 Short-by-long instances | `src/drainsinkhorn/_wide_triton.py` |
+| 3.5 Indexed active execution and screen | `src/drainsinkhorn/_geometry_triton.py` (geometry), `batch.py` with `_dense_triton.py` (dense costs) |
+| Input checks | `src/drainsinkhorn/_validation_triton.py` |
+| Public entry points | `src/drainsinkhorn/api.py` (`solve`, `DrainSinkhorn`), `batch.py` (`solve_batch`) |
 
-## Quick start
+## Tests
 
-```python
-import torch
-from drainsinkhorn import DrainSinkhorn, DrainSinkhornConfig
+`python -m pytest -m cuda tests` on a CUDA host.
 
-W, n, d = 8, 4096, 64
-x = torch.randn(n, d, device="cuda")          # shared source [n,d]
-ys = torch.randn(W, n, d, device="cuda")      # W targets [W,n,d]
-a = torch.full((n,), 1 / n, device="cuda")
-bs = torch.full((n, W), 1 / n, device="cuda")
+## Benchmark
 
-solver = DrainSinkhorn(DrainSinkhornConfig(
-    epsilon=0.1,
-    marginal_tolerance=1e-3,
-    max_iterations=800,
-    check_every=4,
-    min_packed_width=1,
-    batched_marginal_audit=True,
-    row_only_batched_audit=True,
-    initial_marginal_audit=False,
-))
-
-result = solver.solve_batch(
-    x, ys, a, bs,
-    retirement_mode="physical_compaction",
-)
-
-print(result.verified_first_passage_iterations)
-print(result.physical_width_trace)
-print(result.physical_candidate_slots)
-```
-
-See [`examples/basic.py`](examples/basic.py) and the full [API reference](docs/API.md).
-
-## Three execution modes
-
-All three modes use the same packed update, audit schedule, row screen,
-two-sided release verifier, tolerance, and initialization.
-
-| Mode | What happens after a lane passes verification? | Physical kernel width |
-|---|---|---|
-| `fixed_width` | All lanes continue to the common final boundary | stays at `W` |
-| `logical_mask` | Completed potentials are frozen | stays at `W` |
-| `physical_compaction` | Every candidate-indexed tensor is compacted | decreases |
-
-Logical masking is the direct control for physical elimination: it records the
-same per-lane completion events but does not remove their compute slots.
-
-## How it works
-
-For one alternating Sinkhorn cycle,
-
-```text
-u <- a / (K v)
-v <- b / (K^T u)
-```
-
-the second update makes `v * (K^T u) = b` in exact arithmetic. DrainSinkhorn
-therefore evaluates the opposite marginal as a cheap candidate-batched screen.
-A screen-positive lane is recomputed by FlashSinkhorn's full matrix-free
-two-sided verifier and leaves only when
-
-```text
-max(||P 1 - a||_1, ||P^T 1 - b||_1) <= tolerance.
-```
-
-The screen controls verifier work; it never authorizes release. See the
-[architecture note](docs/ARCHITECTURE.md) for the state machine and slot model.
-
-## Results
-
-The paper separates component ratios from full-deployment ratios. Every ratio
-below is `baseline time / proposed time`.
-
-### Matched component attribution
-
-| Workload and comparison | Speedup | 95% CI | Paired units |
-|---|---:|---:|---:|
-| Packer19 batched audit / serial audit | 1.073x | [1.073, 1.074] | 24/24 wins |
-| Packer19 one-sided screen / two-sided batched audit | 1.055x | [1.055, 1.056] | 24/24 wins |
-| Packer19 logical mask / physical compaction | **1.224x** | **[1.2240, 1.2247]** | **24/24 wins** |
-| MetroPT-3 static / active compaction | **1.745x** | [1.743, 1.747] | 6/6 host-seed wins |
-
-In the Packer19 logical-mask control, physical slots fall from `256` to `156`
-and endpoint energy falls from `879.94 J` to `688.13 J`.
-
-### Complete deployments
-
-| Endpoint | Complete deployment speedup | Scope |
-|---|---:|---|
-| Packer19 cell-transition consumer | 14.193x | public Flash serial / complete DrainSinkhorn path |
-| MetroPT-3 predictive maintenance | 4.074x | public Flash serial / complete DrainSinkhorn path |
-| ImageNet-32 PCA500 OT-Flow-Matching | 2.786x | 50k-update feature-space training pipeline |
-
-The deployment ratios include the candidate-axis kernel and controller; they
-are not relabeled as compaction-only gains. Full tables, scope, hashes, and
-machine-readable outputs are in [`docs/RESULTS.md`](docs/RESULTS.md) and
-[`results/`](results/).
-
-## Reproduce
-
-The exact C80-LM analysis output used by the paper is checked in under
-[`results/c80_lm`](results/c80_lm). To analyze the original immutable raw roots:
-
-```bash
-python benchmarks/packer19/analyze.py \
-  --run-root /path/to/host0/raw_formal \
-  --run-root /path/to/host1/raw_formal \
-  --output benchmark_outputs/c80_lm_analysis
-```
-
-To prepare the public Packer19 data and rerun the compact endpoint benchmark,
-follow [`benchmarks/packer19/README.md`](benchmarks/packer19/README.md).
-
-## Relationship to FlashSinkhorn
-
-DrainSinkhorn is an outer execution layer, not a replacement inner kernel.
-[FlashSinkhorn](https://github.com/ot-triton-lab/flash-sinkhorn) streams one
-EOT problem through fused Triton kernels. DrainSinkhorn adds a candidate program
-axis and removes verified problems from subsequent work. Making one update
-cheaper and eliminating unnecessary updates are complementary optimizations.
-
-## Citation
-
-```bibtex
-@misc{drainsinkhorn2026,
-  title        = {DrainSinkhorn: Safe Elimination for Batched Entropic Optimal Transport},
-  year         = {2026},
-  howpublished = {Software and accompanying manuscript}
-}
-```
-
-## License
-
-DrainSinkhorn is released under the MIT License. FlashSinkhorn remains an
-independent dependency under its own MIT license; see [`NOTICE`](NOTICE).
+`benchmarks/` holds the measurement scripts, the wrappers of the compared solvers, the input
+preparation and capture code, the manifests of the inference runs, and the command lists of the
+other runs, for every table and figure of the paper. Start at `benchmarks/README.md`.

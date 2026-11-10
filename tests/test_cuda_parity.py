@@ -2,8 +2,8 @@ import pytest
 import torch
 
 from drainsinkhorn import (
-    DrainSinkhorn,
-    DrainSinkhornConfig,
+    FlashPackedConfig,
+    FlashSinkhornPackedBackend,
     flashsinkhorn_available,
 )
 
@@ -22,8 +22,8 @@ def test_logical_mask_and_physical_compaction_share_release_contract() -> None:
     ys = torch.randn(width, n, dimension, device=device)
     a = torch.full((n,), 1.0 / n, device=device)
     bs = torch.full((n, width), 1.0 / n, device=device)
-    solver = DrainSinkhorn(
-        DrainSinkhornConfig(
+    solver = FlashSinkhornPackedBackend(
+        FlashPackedConfig(
             epsilon=0.5,
             marginal_tolerance=1e-3,
             max_iterations=400,

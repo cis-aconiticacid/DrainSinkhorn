@@ -1,0 +1,45 @@
+{
+ "schema": "drainsinkhorn_four_backend_manifest_v1",
+ "warmup": 0,
+ "repeat": 1,
+ "gpu_counts": [
+  1
+ ],
+ "tasks": [
+  {
+   "id": "domdec_tile08",
+   "module": "benchmarks.workloads.domain_decomposition_tiles",
+   "config": {
+    "artifact": "@DATA@/domain_decomposition/domain_decomposition_tile_08.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.01,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  }
+ ],
+ "backends": [
+  {
+   "id": "drain_separable",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "diagnostics": false,
+    "geometry_execution": "separable",
+    "grid_side": 8
+   }
+  },
+  {
+   "id": "logsinkhorn_gpu_cuda",
+   "module": "benchmarks.backends.logsinkhorn_gpu_cuda",
+   "config": {
+    "max_error_rel": true
+   }
+  }
+ ],
+ "inner_repeat": 1,
+ "execution_mode": "audit_only"
+}

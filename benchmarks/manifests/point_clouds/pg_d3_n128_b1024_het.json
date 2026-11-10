@@ -1,0 +1,54 @@
+{
+ "schema": "drainsinkhorn_four_backend_manifest_v1",
+ "warmup": 3,
+ "repeat": 3,
+ "inner_repeat": 10,
+ "gpu_counts": [
+  1
+ ],
+ "tasks": [
+  {
+   "id": "pg_d3_n128_b1024_het",
+   "module": "benchmarks.workloads.synthetic_grid",
+   "config": {
+    "id": "pg_d3_n128_b1024_het",
+    "batch": 1024,
+    "n": 128,
+    "m": 128,
+    "dimension": 3,
+    "depth_regime": "heterogeneous",
+    "support": "independent",
+    "seed": 20260924,
+    "epsilon": 0.1,
+    "cost_scale": 0.3333333333333333,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "check_every": 5,
+    "max_iterations": 4000,
+    "quality_tolerance": 0.002,
+    "strict_quality_tolerance": 0.002,
+    "record_first_call": true
+   }
+  }
+ ],
+ "backends": [
+  {
+   "id": "drain",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "source_root": "@SOLVER@"
+   }
+  },
+  {
+   "id": "ott_jax",
+   "module": "benchmarks.backends.ott_jax",
+   "config": {}
+  },
+  {
+   "id": "pot",
+   "module": "benchmarks.backends.pot_native",
+   "config": {}
+  }
+ ]
+}

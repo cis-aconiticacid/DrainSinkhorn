@@ -1,14 +1,30 @@
-DrainSinkhorn 0.1.0
+DrainSinkhorn 0.1.0 (anonymous supplementary code)
 
-DrainSinkhorn is an outer execution layer for FlashSinkhorn.  It depends on
-flash-sinkhorn 0.3.3.post1 and imports its fused shifted-potential kernels and
-streaming transport-application routines at runtime.
+The tiled dot-product and online log-sum-exp helpers in
+src/drainsinkhorn/_geometry_triton.py are derived from FlashSinkhorn
+(https://github.com/ot-triton-lab/flash-sinkhorn, commit 82a6d32f,
+flash_sinkhorn/kernels/_triton_helpers.py). The optional
+FlashSinkhornPackedBackend imports flash-sinkhorn 0.3.3.post1 at runtime.
+FlashSinkhorn is distributed under the following license:
 
-FlashSinkhorn is developed by the OT Triton Lab and distributed under the MIT
-License:
+MIT License
 
-  https://github.com/ot-triton-lab/flash-sinkhorn
+Copyright (c) 2025 OT Triton Contributors
 
-DrainSinkhorn's candidate-axis Triton program, screening controller, release
-verification, and physical compaction are maintained in this repository.  No
-FlashSinkhorn source file is vendored here.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,64 @@
+{
+ "schema": "drainsinkhorn_four_backend_manifest_v1",
+ "warmup": 0,
+ "repeat": 1,
+ "gpu_counts": [
+  1
+ ],
+ "tasks": [
+  {
+   "id": "mot17_bucket016",
+   "module": "benchmarks.workloads.mot17_association",
+   "config": {
+    "artifact": "@DATA@/mot17/mot17_association_bucket_016.npz",
+    "multi_gpu_mode": "fixed_work_shard",
+    "epsilon": 0.05,
+    "stopping": "adaptive",
+    "tolerance": 0.0001,
+    "quality_tolerance": 0.002,
+    "max_iterations": 500,
+    "check_every": 5
+   }
+  }
+ ],
+ "backends": [
+  {
+   "id": "drainsinkhorn_after",
+   "module": "benchmarks.backends.drainsinkhorn",
+   "source_root": "@SOLVER@",
+   "config": {
+    "diagnostics": false
+   }
+  },
+  {
+   "id": "pot_native",
+   "module": "benchmarks.backends.pot_native",
+   "config": {
+    "method": "log_sinkhorn"
+   }
+  },
+  {
+   "id": "geomloss_ot_batch",
+   "module": "benchmarks.backends.geomloss_native",
+   "config": {
+    "mode": "ot_batch",
+    "max_iter_by_case": {
+     "domain_decomposition_tile_pool:16x16": 40000,
+     "domain_decomposition_tile_pool:64x64": 5000,
+     "domain_decomposition_tile_pool:256x256": 2000,
+     "mot17_adjacent_frame_association:16x16": 15000,
+     "mot17_adjacent_frame_association:32x32": 15000,
+     "mot17_adjacent_frame_association:64x64": 5000,
+     "mot17_adjacent_detection_windows:1024x1024": 5000
+    }
+   }
+  },
+  {
+   "id": "ott_jax",
+   "module": "benchmarks.backends.ott_jax",
+   "config": {}
+  }
+ ],
+ "inner_repeat": 1,
+ "execution_mode": "audit_only"
+}
