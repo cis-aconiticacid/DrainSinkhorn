@@ -427,7 +427,7 @@ if triton is not None:
 # size keep one program per problem.
 _PACK_ELEMENTS = 2048
 # Tiles of at most 64 elements (n, m <= 8; the mHC shapes): 32 problems per program
-# ran fastest on the A100 for n=4 and n=8 across B = 16K..1M (packed_forward_micro).
+# ran fastest on the A100 for n=4 and n=8 across B = 16K..1M.
 _TINY_TILE, _TINY_PACK = 64, 32
 
 

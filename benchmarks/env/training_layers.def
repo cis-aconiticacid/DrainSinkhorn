@@ -1,7 +1,7 @@
 Bootstrap: localimage
 From: benchmark.sif
 
-# benchmark.def plus the mHC opponents. TileLang goes into an overlay directory that only the TileLang arms put
+# benchmark.def plus the mHC opponents. TileLang goes into an overlay directory that only the TileLang methods put
 # on PYTHONPATH (--arm-env); torch, numpy and the rest come from the venv. opponents.tar.gz holds the opponents'
 # repositories at the revisions listed in benchmarks/README.md.
 
@@ -20,5 +20,5 @@ reqs = {'cloudpickle': 'cloudpickle', 'ml_dtypes': 'ml-dtypes', 'numpy': 'numpy>
 print(' '.join(v for k, v in reqs.items() if u.find_spec(k) is None))")
     $P -m pip install --no-deps --target /opt/opponents/tilelang-overlay "tilelang==0.1.14" \
         "apache-tvm-ffi>=0.1.11,<0.1.13" "torch-c-dlpack-ext" "z3-solver>=4.13.0,<4.15.5" $missing
-    # Only for benchmarks/mhc/prepare_data.py (FineWeb-Edu tokens); no timed arm imports these.
+    # Only for prepare_inputs.py mhc-tokens (FineWeb-Edu tokens); no timed method imports these.
     $P -m pip install --target /opt/prep "pyarrow" "huggingface_hub" "tokenizers"

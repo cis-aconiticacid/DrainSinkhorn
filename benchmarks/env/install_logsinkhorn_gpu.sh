@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install LogSinkhornGPU (the CUDA solver of the GPU domain-decomposition code, backend logsinkhorn_gpu_cuda) at
+# Install LogSinkhornGPU (the CUDA cell solver of the GPU domain-decomposition code; method logsinkhorn of bench_inference.py grids) at
 # the pinned revision. Its setup.py hard-codes TORCH_CUDA_ARCH_LIST="7.0 7.5+PTX"; only that build flag is
 # changed, to ARCH (8.0 for the A100).
 # Usage: bash install_logsinkhorn_gpu.sh PYTHON WORKDIR [ARCH]

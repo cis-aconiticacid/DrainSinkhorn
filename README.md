@@ -35,6 +35,6 @@ pip install -e .
 
 ## Benchmark
 
-`benchmarks/` holds the measurement scripts, the wrappers of the compared solvers, the input
-preparation and capture code, the manifests of the inference runs, and the command lists of the
-other runs, for every table and figure of the paper. Start at `benchmarks/README.md`.
+`benchmarks/` holds one script per use case (inference, training layers, whole training steps,
+mHC GPT training, input preparation, analysis) for every table of the paper. Start at
+`benchmarks/README.md`.
