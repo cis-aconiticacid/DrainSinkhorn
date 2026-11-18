@@ -1,4 +1,4 @@
-DrainSinkhorn 0.1.0 (anonymous supplementary code)
+DrainSinkhorn 0.1.0
 
 The tiled dot-product and online log-sum-exp helpers in
 src/drainsinkhorn/_geometry_triton.py are derived from FlashSinkhorn

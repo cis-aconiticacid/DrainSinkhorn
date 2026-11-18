@@ -1,7 +1,7 @@
-# DrainSinkhorn (anonymous supplementary code)
+# DrainSinkhorn
 
-Solver source and benchmark for the submission "DrainSinkhorn: Instance-Resident Batched
-Entropic Optimal Transport on GPUs". The solver is the final commit used for the paper's
+Solver source and benchmark for the paper "DrainSinkhorn: Instance-Resident Batched
+Entropic Optimal Transport on GPUs" ([arXiv:2607.24741](https://arxiv.org/abs/2607.24741)). The solver is the final commit used for the paper's
 training-layer tables. All kernels are written in Triton.
 
 ## Install
@@ -38,3 +38,14 @@ pip install -e .
 `benchmarks/` holds one script per use case (inference, training layers, whole training steps,
 mHC GPT training, input preparation, analysis) for every table of the paper. Start at
 `benchmarks/README.md`.
+
+## Citation
+
+```bibtex
+@article{wen2026drainsinkhorn,
+  title   = {DrainSinkhorn: Instance-Resident Batched Entropic Optimal Transport on GPUs},
+  author  = {Wen, Xinyang},
+  journal = {arXiv preprint arXiv:2607.24741},
+  year    = {2026}
+}
+```
