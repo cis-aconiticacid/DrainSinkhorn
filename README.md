@@ -2,7 +2,7 @@
 
 Solver source and benchmark for the paper "DrainSinkhorn: Instance-Resident Batched
 Entropic Optimal Transport on GPUs" ([arXiv:2607.24741](https://arxiv.org/abs/2607.24741)). The solver is the final commit used for the paper's
-training-layer tables. All kernels are written in Triton.
+training-layer tables. All kernels are written in Triton. The paper is under review at ICLR 2027.
 
 ## Install
 
