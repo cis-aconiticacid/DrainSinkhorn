@@ -1,43 +1,74 @@
 # DrainSinkhorn
 
-Solver source and benchmark for the paper "DrainSinkhorn: Instance-Resident Batched
-Entropic Optimal Transport on GPUs" ([arXiv:2607.24741](https://arxiv.org/abs/2607.24741)). The solver is the final commit used for the paper's
-training-layer tables. All kernels are written in Triton. The paper is under review at ICLR 2027.
+A GPU solver for batches of small, independent entropic optimal transport problems, written in
+Triton. Each problem of the batch is the unit of GPU execution: where a problem fits on chip, one
+thread block solves it from start to finish and exits as soon as it converges, so the GPU starts the
+next pending problem in its place. With a fixed iteration count, several problems share a thread
+block, and the forward map and its exact gradient take one launch each.
+
+The method is described in [arXiv:2607.24741](https://arxiv.org/abs/2607.24741) (under review at
+ICLR 2027).
 
 ## Install
 
-Requires an NVIDIA GPU with CUDA, PyTorch >= 2.5, and Triton >= 3.1 (the paper uses
-Triton 3.7.1 on an A100). The optional `FlashSinkhornPackedBackend` also needs
-`flash-sinkhorn==0.3.3.post1`.
+Requires an NVIDIA GPU with CUDA, PyTorch >= 2.5 and Triton >= 3.1.
 
 ```bash
-pip install dist/drain_sinkhorn-0.1.0-py3-none-any.whl   # prebuilt wheel
-# or, from source:
-pip install -e .
+pip install git+https://github.com/cis-aconiticacid/DrainSinkhorn.git
 ```
 
-## Where the paper's paths live
+or, from a clone, `pip install -e .`.
 
-| Paper section | File |
-|---|---|
-| 3.1 Resident solves with release | `src/drainsinkhorn/_resident_triton.py` |
-| 3.1 Low-dimensional resident path and tiling search | `src/drainsinkhorn/_geometry_triton.py`, `_geometry_execution.py` |
-| 3.2 Separable grids | `src/drainsinkhorn/_separable_triton.py` |
-| 3.3 Packed fixed-iteration forward and backward | `src/drainsinkhorn/_resident_triton.py` |
-| 3.4 Short-by-long instances | `src/drainsinkhorn/_wide_triton.py` |
-| 3.5 Indexed active execution and screen | `src/drainsinkhorn/_geometry_triton.py` (geometry), `batch.py` with `_dense_triton.py` (dense costs) |
-| Input checks | `src/drainsinkhorn/_validation_triton.py` |
-| Public entry points | `src/drainsinkhorn/api.py` (`solve`, `DrainSinkhorn`), `batch.py` (`solve_batch`) |
+## Usage
+
+Solve a batch to a tolerance:
+
+```python
+import torch
+import drainsinkhorn as ds
+
+C = torch.rand(64, 32, 48, device="cuda")            # 64 problems, 32 x 48 costs
+a = torch.full((64, 32), 1 / 32, device="cuda")
+b = torch.full((64, 48), 1 / 48, device="cuda")
+
+result = ds.solve(C, a, b, reg=0.05, tol=1e-4)
+result.f, result.g                 # potentials, one row per problem
+result.iterations_per_problem      # each problem stops at its own depth
+P = result.materialize_plan()      # (64, 32, 48)
+```
+
+Use it as a layer with a fixed number of iterations and the exact gradient of that map:
+
+```python
+C = torch.rand(1024, 4, 4, device="cuda", requires_grad=True)
+u = torch.full((1024, 4), 0.25, device="cuda")
+P = ds.solve(C, u, u, reg=0.1, iterations=20, output="plan", grad="unroll").plan
+P.sum().backward()
+```
+
+`solve` picks the execution path from the stopping rule and the problem shape. With
+`validate=False`, fixed-iteration dense solves need no host synchronization and can be captured in a
+CUDA graph. Squared-Euclidean point clouds can be passed as `SquaredEuclideanGeometry` instead of a
+dense cost. See the docstring of `solve` for all options.
+
+## Execution paths
+
+| Inputs | Path | File |
+|---|---|---|
+| Tolerance, dense, up to 64 points per side | one thread block per problem, exits on convergence | `_resident_triton.py` |
+| Tolerance, point clouds in d <= 4, up to 512 points per side | resident, distances recomputed on chip | `_geometry_triton.py`, `_geometry_execution.py` |
+| Tolerance, regular grids with up to 16 points per axis | separable resident solve | `_separable_triton.py` |
+| Fixed iterations, dense, up to 128 points per side | several problems per thread block, forward and backward in one launch each | `_resident_triton.py` |
+| Fixed iterations, one side up to 128 and the other over 4096 | chunked along the long side | `_wide_triton.py` |
+| Everything else | one launch per half-step over the problems that have not converged | `_geometry_triton.py`, `batch.py`, `_dense_triton.py` |
 
 ## Tests
 
-`python -m pytest -m cuda tests` on a CUDA host.
+```bash
+python -m pytest -m cuda tests
+```
 
-## Benchmark
-
-`benchmarks/` holds one script per use case (inference, training layers, whole training steps,
-mHC GPT training, input preparation, analysis) for every table of the paper. Start at
-`benchmarks/README.md`.
+on a CUDA host.
 
 ## Citation
 
@@ -49,3 +80,7 @@ mHC GPT training, input preparation, analysis) for every table of the paper. Sta
   year    = {2026}
 }
 ```
+
+## License
+
+MIT. See `NOTICE` for code derived from FlashSinkhorn.
