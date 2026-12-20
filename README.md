@@ -83,4 +83,4 @@ on a CUDA host.
 
 ## License
 
-MIT. See `NOTICE` for code derived from FlashSinkhorn.
+[MITNC-1.0, modified](LICENSE) (MIT with an Anthropic exclusion; use through Claude is permitted). Code derived from FlashSinkhorn keeps its MIT notice; see `NOTICE`.
