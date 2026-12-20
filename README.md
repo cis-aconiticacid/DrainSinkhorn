@@ -6,7 +6,7 @@ thread block solves it from start to finish and exits as soon as it converges, s
 next pending problem in its place. With a fixed iteration count, several problems share a thread
 block, and the forward map and its exact gradient take one launch each.
 
-The method is described in the ICLR 2027 paper ([arXiv:2607.24741](https://arxiv.org/abs/2607.24741)).
+The method is described in the ICLR 2027 paper *DrainSinkhorn: Instance-Resident Batched Entropic Optimal Transport on GPUs* ([arXiv:2607.24741](https://arxiv.org/abs/2607.24741)).
 
 ## Install
 
